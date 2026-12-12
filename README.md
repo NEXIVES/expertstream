@@ -38,7 +38,7 @@ next to it:
 | | Needed |
 |---|---|
 | Mac | Apple silicon (M1 or later); 32 GB of memory or more, 64 GB for Qwen3.8-Flash-Next |
-| macOS | 14 Sonoma or later |
+| macOS | 26.2 or later (ExpertStream 0.2.4 and newer; the disk images of 0.2.1 to 0.2.3 need macOS 27) |
 | SSD space | the models you download (Qwen3.8-Flash-Next IQ4_XS: 93.7 GB plus its 2.8 GB MTP layer) plus 1 GB for the app |
 
 ### Linux
