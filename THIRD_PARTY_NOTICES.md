@@ -5,7 +5,7 @@ the open source and other third-party components listed here. Each of them is li
 license, shown in the table, and that license applies to the component. The full license texts are in the
 [licenses](licenses/) folder next to this file.
 
-This list is for **version 0.2.2**. The .deb and .rpm packages contain the same components as the tarball for the
+This list is for **version 0.3.0**. The .deb and .rpm packages contain the same components as the tarball for the
 same computer.
 
 Model weights are not part of ExpertStream: you download models yourself, and each model has its own license (see
@@ -21,16 +21,21 @@ the model's page on Hugging Face).
 
 ## Engine — in every package
 
-The engine is built from llama.cpp (commit 79bce0c of 31 October 2026) with the ExpertStream changes.
+The engine is the NEXIVES engine, based on llama.cpp (release b13569, commit 00c5b83) with the changes of NEXIVES.
 
 | Component | Version | License | License text |
 | --- | --- | --- | --- |
-| llama.cpp and ggml — © The ggml authors | 79bce0c, with changes | MIT | [text](licenses/llama.cpp/) |
-| cpp-httplib — © yhirose | 0.64.0 | MIT | [text](licenses/cpp-httplib-0.64.0/) |
+| llama.cpp and ggml — © The ggml authors | b13569 (00c5b83), with changes | MIT | [text](licenses/llama.cpp/) |
+| cpp-httplib — © Yuji Hirose (yhirose) | 0.71.0 | MIT | [text](licenses/cpp-httplib-0.71.0/) |
 | JSON for Modern C++ (nlohmann/json) — © Niels Lohmann | 3.12.0 | MIT | [text](licenses/nlohmann-json-3.12.0/) |
-| stb_image — Sean Barrett | 2.30 | Public domain or MIT, at your choice | in the source file |
+| llamafile matrix kernels (sgemm) — © 2024 Mozilla Foundation |  | MIT | [text](licenses/llamafile-sgemm/) |
+| YaRN rope scaling — © 2023 Jeffrey Quesnelle and Bowen Peng |  | MIT | [text](licenses/yarn/) |
+| Wuffs — © 2023 The Wuffs Authors | 0.4 | MIT or Apache-2.0, at your choice (used under MIT) | [text](licenses/wuffs-0.4/) |
+| xxHash — © 2012–2023 Yann Collet | 0.8.3 | BSD-2-Clause | [text](licenses/xxhash-0.8.3/) |
+| rotate-bits — © 2021 William Casarin |  | MIT | [text](licenses/rotate-bits/) |
 | miniaudio — David Reid | 0.11.26 | Public domain or MIT No Attribution, at your choice | in the source file |
 | subprocess.h (sheredom) |  | The Unlicense (public domain) | in the source file |
+| SHA-1 — Steve Reid |  | Public domain | in the source file |
 | SHA-256 — Igor Pavlov |  | Public domain | in the source file |
 
 On the Mac the engine uses Apple's Metal and Accelerate frameworks of macOS; on Linux it uses the NVIDIA driver or
@@ -102,6 +107,8 @@ packaged with PyInstaller, together with the Python runtime and these libraries.
 | mpdecimal — © Stefan Krah | 4.0.1 | BSD-2-Clause | [text](licenses/mpdecimal-4.0.1/) |
 | Zstandard (libzstd) — © Meta Platforms, Inc. and affiliates | 1.5.7 | BSD-3-Clause (dual-licensed with GPL-2.0; used under BSD) | [text](licenses/zstd-1.5.7/) |
 | PyInstaller bootloader | 6.22.3 | GPL-2.0-or-later with the PyInstaller bootloader exception | [text](licenses/pyinstaller-6.22.3/) |
+| nanobind (MLX engine only, linked into our MLX extension) — © 2022 Wenzel Jakob | 3.1.0 | BSD-3-Clause | [text](licenses/nanobind-3.1.0/) |
+| robin-map (part of nanobind) — © 2017 Thibaut Goetghebuer-Planchon |  | MIT | [text](licenses/robin-map/) |
 | SQLite (MLX engine only) | 3.54.1 | Public domain | — |
 
 ### Python packages — MLX engine
@@ -113,7 +120,7 @@ packaged with PyInstaller, together with the Python runtime and these libraries.
 | filelock | 4.2.4 | MIT | [text](licenses/python/filelock-4.2.4/) |
 | fsspec | 2026.9.0 | BSD-3-Clause | [text](licenses/python/fsspec-2026.9.0/) |
 | h11 | 0.16.0 | MIT | [text](licenses/python/h11-0.16.0/) |
-| hf-xet | 1.7.1 | Apache-2.0 | [text](licenses/python/hf-xet-1.7.1/) |
+| hf-xet | 1.8.0 | Apache-2.0 | [text](licenses/python/hf-xet-1.8.0/) |
 | httpcore2 | 2.16.0 | BSD-3-Clause | [text](licenses/python/httpcore2-2.16.0/) |
 | httpx2 | 2.16.0 | BSD-3-Clause | [text](licenses/python/httpx2-2.16.0/) |
 | huggingface_hub | 2.3.0 | Apache-2.0 | [text](licenses/python/huggingface_hub-2.3.0/) |

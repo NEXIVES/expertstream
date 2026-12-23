@@ -10,8 +10,8 @@
 Models such as Qwen3.8-Flash-Next use only a small part of their weights for each token: a few of hundreds of
 “experts” per layer. ExpertStream keeps in memory what every token needs and the experts in use, and reads the other
 experts from the SSD in milliseconds when a token needs them. Qwen3.8-Flash-Next is a 93.7 GB model; with ExpertStream
-it runs on a MacBook Pro with 64 GB at about 20 tokens per second. On Linux the same works with models far larger
-than the system RAM: DeepSeek-V4.1-Flash, a 459 GB model, runs on one NVIDIA GB10 with 128 GB.
+it runs on a MacBook Pro with 64 GB at 26–34 tokens per second. On Linux the same works with models far larger than the
+system RAM: DeepSeek-V4.1-Flash, a 459 GB model, runs on one NVIDIA GB10 with 128 GB at about 6–7 tokens per second.
 
 * **Works with what you use:** your apps talk to ExpertStream like to Ollama or to an OpenAI-compatible server. With
   Ollama installed, ExpertStream's models appear in Ollama's own model list.
@@ -66,16 +66,16 @@ Vulkan loader: `libvulkan1` / `vulkan-loader`).
 **Linux** (here for an NVIDIA PC; use the file for your computer)
 
 ```bash
-tar xzf NEXIVES-ExpertStream-0.2.6-linux-x86_64-nvidia.tar.gz
-cd NEXIVES-ExpertStream-0.2.6-linux-x86_64-nvidia
+tar xzf NEXIVES-ExpertStream-0.3.0-linux-x86_64-nvidia.tar.gz
+cd NEXIVES-ExpertStream-0.3.0-linux-x86_64-nvidia
 ./install.sh                 # for your user, no administrator rights; sudo ./install.sh for all users
 expertstream doctor          # the GPU, the engine and the memory ExpertStream found
 expertstream pull qwen3.6-35b-a3b:q4
 expertstream serve           # web view: http://127.0.0.1:11435/
 ```
 
-Or install the package: `sudo apt install ./nexives-expertstream-nvidia_0.2.6_amd64.deb` (Debian, Ubuntu) or
-`sudo dnf install ./nexives-expertstream-nvidia-0.2.6-1.x86_64.rpm` (RHEL, Fedora, Amazon Linux).
+Or install the package: `sudo apt install ./nexives-expertstream-nvidia_0.3.0_amd64.deb` (Debian, Ubuntu) or
+`sudo dnf install ./nexives-expertstream-nvidia-0.3.0-1.x86_64.rpm` (RHEL, Fedora, Amazon Linux).
 `expertstream service install` starts ExpertStream at login (`--at-boot`: when the computer boots); with Ollama
 installed as a system service, `sudo expertstream ollama on` once puts ExpertStream's models into Ollama's list.
 
@@ -106,14 +106,14 @@ older one. If a new version does not work well for you, install the older file o
 
 ## Measured
 
-| Computer and model | Memory used | Speed |
-|---|---|---|
-| MacBook Pro (M5 Pro, 64 GB), Qwen3.8-Flash-Next IQ4_XS (180B, 93.7 GB file) | 36 GB instead of 62 GB: 42 % less memory for this model, 26 GB of system RAM freed | about 25–30 tokens/s with MTP drafting (19–20 without); long prompts about 300–400 tokens/s |
-| MacBook Pro (M5 Pro, 64 GB), Qwen3.6-35B (Q4 with its MTP layer, 22.9 GB file) | 9 GB instead of 22 GB with a third of the experts cached | 45–47 tokens/s with MTP drafting (37–41 without); with the whole model in memory 52–97 (54–62 without) |
-| NVIDIA GB10 (128 GB) next to a vLLM service holding 97 GB, Qwen3.6-35B | 11.5 GB instead of 26.9 GB: 57 % less memory, with 22 % of the experts cached | 13–18 tokens/s; prompts up to 790 tokens/s |
-| PC with an NVIDIA T4 (16 GB GPU memory, 32 GB system RAM), Qwen3.6-35B with its MTP layer | about half of the experts cached in GPU memory — the model does not fit the card without ExpertStream | 43–44 tokens/s with MTP drafting (37 without) |
-| PC with an NVIDIA T4 (16 GB GPU memory, 16 GB system RAM), Qwen3.6-35B | 14.8 GB of GPU memory instead of 25.1 GB (41 % less) | 10–24 tokens/s on a test machine with a slow SSD |
-| NVIDIA GB10 (128 GB), DeepSeek-V4.1-Flash (4 bits, 459 GB file: 3.5 times the system RAM) | 123 GB of the 130.6 GB of system RAM, with 35 % of the experts cached | 4–7 tokens/s |
+Version 0.3.0, every model larger than the memory of its computer:
+
+| Computer | Model | Model against memory | Speed |
+|---|---|---|---|
+| NVIDIA GB10 (128 GB) | DeepSeek-V4.1-Flash (4 bits) | 459 GB on 128 GB: 3.5 times the system RAM | 5.7–7.5 tokens/s; long prompts about 310 tokens/s |
+| NVIDIA GB10 (128 GB) | Qwen3.8-Flash-Next (180B, 8 bits) | 193 GB on 128 GB: 1.5 times the system RAM | 17–24 tokens/s with MTP drafting; long prompts about 600 tokens/s |
+| MacBook Pro (M5 Pro, 64 GB) | Qwen3.8-Flash-Next (180B, IQ4_XS) | 94 GB on 64 GB: 1.5 times the memory | 26–34 tokens/s with MTP drafting (about 22 without); long prompts about 440 tokens/s |
+| PC with an NVIDIA T4 (16 GB) and 16 GB system RAM | Qwen4-35B-A3B (4 bits) | 49 GB on 16 GB + 16 GB: 1.5 times both together | 17–33 tokens/s; long prompts about 800 tokens/s |
 
 Speed depends on how much memory is free for the expert cache and on the SSD: close memory-heavy programs for the best
 result.
@@ -126,9 +126,10 @@ Free for personal, non-commercial use. Use by or for a company or other organisa
 service, and serving other computers on the network need a business license: **info@nexives.com**. The license terms
 are included in the app and in the Linux packages.
 
-This repository contains the downloads only; NEXIVES ExpertStream is not open source. It contains open source
-components, among them llama.cpp (MIT license), and the Linux packages contain NVIDIA CUDA and AMD ROCm libraries, each
-under its own license: see [Third-party software](THIRD_PARTY_NOTICES.md) for the list and the license texts.
+This repository contains the downloads only; NEXIVES ExpertStream is not open source. It runs on the NEXIVES engine,
+which is based on llama.cpp (MIT license), and contains other open source components; the Linux packages contain NVIDIA
+CUDA and AMD ROCm libraries, each under its own license: see [Third-party software](THIRD_PARTY_NOTICES.md) for the
+list and the license texts.
 
 ## Contact
 
