@@ -91,9 +91,8 @@ sha256sum -c NEXIVES-ExpertStream-*-linux-*.tar.gz.sha256  # Linux
 
 ## Older versions and switching back
 
-Every version stays on the **[releases page](../../releases)** with all its files: a new version never replaces an
-older one. If a new version does not work well for you, install the older file over it. Models and settings in
-`~/.expertstream` are kept.
+The previous versions are on the **[releases page](../../releases)**. If a new version does not work well for you,
+install the older file over it. Models and settings in `~/.expertstream` are kept.
 
 | Installed from | Switch back |
 |---|---|
