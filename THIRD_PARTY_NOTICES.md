@@ -5,7 +5,7 @@ the open source and other third-party components listed here. Each of them is li
 license, shown in the table, and that license applies to the component. The full license texts are in the
 [licenses](licenses/) folder next to this file.
 
-This list is for **version 0.3.0**. The .deb and .rpm packages contain the same components as the tarball for the
+This list is for **version 0.3.1**. The .deb and .rpm packages contain the same components as the tarball for the
 same computer.
 
 Model weights are not part of ExpertStream: you download models yourself, and each model has its own license (see
@@ -21,7 +21,7 @@ the model's page on Hugging Face).
 
 ## Engine — in every package
 
-The engine is the NEXIVES engine, based on llama.cpp (release b13569, commit 00c5b83) with the changes of NEXIVES.
+ExpertStream runs on the NEXIVES engine. It contains these open source components:
 
 | Component | Version | License | License text |
 | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ variable font from Google Fonts, reduced to the Latin characters the page uses a
 * **elfutils libelf** and **numactl libnuma** (AMD package) are licensed under the LGPL. ExpertStream contains them as
   separate shared libraries (`libelf.so.1`, `libnuma.so.1`) that you may replace with your own build. They are the
   libraries of the Rocky Linux 9 packages elfutils 0.194-1.el9.rocky.0.1 and numactl 2.0.19-3.el9, unchanged except
-  for a library search path (`$ORIGIN`) added to the files. Their complete source code is on the
-  [0.2.2 release page](https://github.com/NEXIVES/expertstream/releases/tag/v0.2.2):
+  for a library search path (`$ORIGIN`) added to the files. Their complete source code is part of every release that has
+  the AMD package, on the [releases page](https://github.com/NEXIVES/expertstream/releases):
   `elfutils-0.194-1.el9.rocky.0.1.src.rpm` and `numactl-2.0.19-3.el9.src.rpm` (the Rocky Linux source packages, each
   with a `.sha256` checksum).

@@ -66,16 +66,16 @@ Vulkan loader: `libvulkan1` / `vulkan-loader`).
 **Linux** (here for an NVIDIA PC; use the file for your computer)
 
 ```bash
-tar xzf NEXIVES-ExpertStream-0.3.0-linux-x86_64-nvidia.tar.gz
-cd NEXIVES-ExpertStream-0.3.0-linux-x86_64-nvidia
+tar xzf NEXIVES-ExpertStream-0.3.1-linux-x86_64-nvidia.tar.gz
+cd NEXIVES-ExpertStream-0.3.1-linux-x86_64-nvidia
 ./install.sh                 # for your user, no administrator rights; sudo ./install.sh for all users
 expertstream doctor          # the GPU, the engine and the memory ExpertStream found
 expertstream pull qwen3.6-35b-a3b:q4
 expertstream serve           # web view: http://127.0.0.1:11435/
 ```
 
-Or install the package: `sudo apt install ./nexives-expertstream-nvidia_0.3.0_amd64.deb` (Debian, Ubuntu) or
-`sudo dnf install ./nexives-expertstream-nvidia-0.3.0-1.x86_64.rpm` (RHEL, Fedora, Amazon Linux).
+Or install the package: `sudo apt install ./nexives-expertstream-nvidia_0.3.1_amd64.deb` (Debian, Ubuntu) or
+`sudo dnf install ./nexives-expertstream-nvidia-0.3.1-1.x86_64.rpm` (RHEL, Fedora, Amazon Linux).
 `expertstream service install` starts ExpertStream at login (`--at-boot`: when the computer boots); with Ollama
 installed as a system service, `sudo expertstream ollama on` once puts ExpertStream's models into Ollama's list.
 
@@ -125,10 +125,9 @@ Free for personal, non-commercial use. Use by or for a company or other organisa
 service, and serving other computers on the network need a business license: **info@nexives.com**. The license terms
 are included in the app and in the Linux packages.
 
-This repository contains the downloads only; NEXIVES ExpertStream is not open source. It runs on the NEXIVES engine,
-which is based on llama.cpp (MIT license), and contains other open source components; the Linux packages contain NVIDIA
-CUDA and AMD ROCm libraries, each under its own license: see [Third-party software](THIRD_PARTY_NOTICES.md) for the
-list and the license texts.
+This repository contains the downloads only; NEXIVES ExpertStream is not open source. It runs on the NEXIVES engine
+and contains open source components; the Linux packages contain NVIDIA CUDA or AMD ROCm libraries. Each of these is
+under its own license: see [Third-party software](THIRD_PARTY_NOTICES.md) for the list and the license texts.
 
 ## Contact
 
